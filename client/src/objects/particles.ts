@@ -2547,6 +2547,23 @@ const ParticleDefs: Record<string, ParticleDef> = {
         },
         color: 0xffffff,
     },
+    bananaPeel: {
+        image: ["part-leaf-01.img"],
+        life: new Range(1.4, 2.0),
+        drag: new Range(2, 4),
+        rotVel: new Range(Math.PI * 3, Math.PI * 6),
+        scale: {
+            start: new Range(0.11, 0.15),
+            end: new Range(0.05, 0.08),
+            lerp: new Range(0, 1),
+        },
+        alpha: {
+            start: 1,
+            end: 0,
+            lerp: new Range(0.7, 1),
+        },
+        color: 0xffffff,
+    },
     explosionBurst: {
         image: ["part-frag-burst-01.img"],
         life: 0.5,

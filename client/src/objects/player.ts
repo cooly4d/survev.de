@@ -2609,6 +2609,32 @@ export class Player implements AbstractObject {
         }
     }
 
+    animBananaPeelParticles(animCtx: AnimCtx, args: { side?: number }) {
+        const meleeDef = GameObjectDefs.typeToDefSafe(this.m_netData.m_activeWeapon);
+        if (meleeDef?.type !== "melee") return;
+
+        const side = args.side ?? 1;
+        const aimAngle = Math.atan2(this.m_dir.y, this.m_dir.x);
+        const spawnOff = v2.rotate(v2.create(0.75, side * 0.2), aimAngle);
+        const spawnPos = v2.add(this.m_pos, spawnOff);
+
+        for (let i = 0; i < 2; i++) {
+            const spread = (Math.random() - 0.5) * 0.45;
+            const velDir = v2.rotate(this.m_dir, side * Math.PI * 0.45 + spread);
+            const speed = util.random(2.8, 4.8);
+            animCtx.particleBarn.addParticle(
+                "bananaPeel",
+                this.renderLayer,
+                spawnPos,
+                v2.mul(velDir, speed),
+                1,
+                Math.random() * Math.PI * 2,
+                null,
+                this.renderZOrd + 1,
+            );
+        }
+    }
+
     animMeleeCollision(animCtx: AnimCtx, args: { playerHit?: string }) {
         const meleeDef = GameObjectDefs.typeToDefSafe(this.m_netData.m_activeWeapon);
         if (meleeDef?.type !== "melee") return;
